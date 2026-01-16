@@ -156,6 +156,11 @@ export const pastEvents: Event[] = [
 
 export const allEvents = [...upcomingEvents, ...pastEvents];
 
+// Helper function to get event by slug
+export function getEventBySlug(slug: string): Event | undefined {
+  return allEvents.find(event => event.slug === slug);
+}
+
 // Helper function to get countdown text
 export function getCountdownText(dateStr: string): string {
   const eventDate = new Date(dateStr);

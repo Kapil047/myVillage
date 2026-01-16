@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FadeIn } from "../common";
-import { CalendarIcon } from "../common/Icons";
+import { CalendarIcon, NewspaperIcon } from "../common/Icons";
 import { allNewsItems } from "./newsData";
 
 interface NewsGridSectionProps {
@@ -35,7 +35,7 @@ export default function NewsGridSection({ activeCategory, currentPage, itemsPerP
           <FadeIn>
             <div className="text-center py-16">
               <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">📰</span>
+                <NewspaperIcon className="w-8 h-8 text-gray-400" />
               </div>
               <p className="text-gray-500 text-lg">No news found in this category.</p>
             </div>

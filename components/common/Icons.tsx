@@ -190,3 +190,70 @@ export const NewspaperIcon = ({ className = "w-6 h-6" }: IconProps) => (
     <path d="M10 6h8v4h-8z" />
   </svg>
 );
+
+
+export const ClockIcon = ({ className = "w-6 h-6" }: IconProps) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 6v6l4 2" />
+  </svg>
+);
+
+export const UsersIcon = ({ className = "w-6 h-6" }: IconProps) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+    <path d="M22 21v-2a4 4 0 00-3-3.87" />
+    <path d="M16 3.13a4 4 0 010 7.75" />
+  </svg>
+);
+
+export const HandshakeIcon = ({ className = "w-6 h-6" }: IconProps) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M20.42 4.58a5.4 5.4 0 00-7.65 0l-.77.78-.77-.78a5.4 5.4 0 00-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z" />
+    <path d="M12 5.36L8.87 8.5a2.13 2.13 0 000 3l.63.63" />
+    <path d="M18 15l-4-4" />
+    <path d="M15 18l-4-4" />
+  </svg>
+);
+
+export const TheaterIcon = ({ className = "w-6 h-6" }: IconProps) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M2 10s3-3 10-3 10 3 10 3" />
+    <path d="M2 10v8a2 2 0 002 2h16a2 2 0 002-2v-8" />
+    <path d="M2 10l10 5 10-5" />
+    <circle cx="8" cy="6" r="2" />
+    <circle cx="16" cy="6" r="2" />
+  </svg>
+);
+
+export const UtensilsIcon = ({ className = "w-6 h-6" }: IconProps) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 002-2V2" />
+    <path d="M7 2v20" />
+    <path d="M21 15V2v0a5 5 0 00-5 5v6c0 1.1.9 2 2 2h3zm0 0v7" />
+  </svg>
+);
+
+export const SpeakerIcon = ({ className = "w-6 h-6" }: IconProps) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 6L8 10H4v4h4l4 4V6z" />
+    <path d="M15.54 8.46a5 5 0 010 7.07" />
+    <path d="M18.36 5.64a9 9 0 010 12.73" />
+  </svg>
+);
+
+export const CalendarEmptyIcon = ({ className = "w-6 h-6" }: IconProps) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="4" width="18" height="18" rx="2" />
+    <path d="M16 2v4" />
+    <path d="M8 2v4" />
+    <path d="M3 10h18" />
+    <path d="M8 14h.01" />
+    <path d="M12 14h.01" />
+    <path d="M16 14h.01" />
+    <path d="M8 18h.01" />
+    <path d="M12 18h.01" />
+    <path d="M16 18h.01" />
+  </svg>
+);
