@@ -1,4 +1,4 @@
-import EventDetailPage from "@/pages/EventDetailPage";
+import EventDetailPage from "@/views/EventDetailPage";
 
 interface PageProps {
   params: Promise<{ slug: string }>;

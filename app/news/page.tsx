@@ -1,4 +1,4 @@
-import NewsPage from "@/pages/NewsPage";
+import NewsPage from "@/views/NewsPage";
 
 export default function News() {
   return <NewsPage />;
