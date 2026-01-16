@@ -45,7 +45,7 @@ export default function Header() {
     { label: "Events", href: "/events", icon: CalendarIcon },
     { label: "Directory", href: "/directory", icon: DirectoryIcon },
     { label: "Weather", href: "/weather", icon: WeatherIcon },
-    { label: "Contact", href: "#contact", icon: PhoneIcon },
+    { label: "Contact", href: "/contact", icon: PhoneIcon },
   ];
 
   useEffect(() => {
