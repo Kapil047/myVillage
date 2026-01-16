@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { WheatIcon, NewspaperIcon, CalendarIcon, DirectoryIcon, PhoneIcon } from "./common";
+import { WheatIcon, NewspaperIcon, CalendarIcon, DirectoryIcon, PhoneIcon, UsersIcon } from "./common";
 
 const HomeIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -24,6 +24,14 @@ const WeatherIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
   </svg>
 );
 
+const InfoIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 16v-4" />
+    <path d="M12 8h.01" />
+  </svg>
+);
+
 export default function Header() {
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
@@ -32,6 +40,7 @@ export default function Header() {
 
   const navLinks = [
     { label: "Home", href: "/", icon: HomeIcon },
+    { label: "About", href: "/about", icon: InfoIcon },
     { label: "News", href: "/news", icon: NewspaperIcon },
     { label: "Events", href: "/events", icon: CalendarIcon },
     { label: "Directory", href: "/directory", icon: DirectoryIcon },
