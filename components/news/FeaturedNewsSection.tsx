@@ -1,10 +1,12 @@
 "use client";
 
-import { FadeIn, Button, Card } from "../common";
+import { FadeIn } from "../common";
 import { CalendarIcon, ArrowRightIcon } from "../common/Icons";
+import Link from "next/link";
 
 const featuredNews = {
   id: 1,
+  slug: "pm-kisan-samman-nidhi-extended-2026",
   title: "New Government Scheme: PM Kisan Samman Nidhi Extended for 2026",
   description: "The central government has announced the extension of PM Kisan Samman Nidhi scheme with increased benefits for small and marginal farmers. The new guidelines include additional support for organic farming initiatives.",
   category: "Schemes",
@@ -17,45 +19,52 @@ export default function FeaturedNewsSection() {
     <section className="py-16 px-6 bg-white">
       <div className="max-w-6xl mx-auto">
         <FadeIn>
-          <Card className="overflow-hidden p-0 group">
-            <div className="grid md:grid-cols-2 gap-0">
-              <div className="relative h-72 md:h-auto min-h-[320px]">
-                <div
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                  style={{ backgroundImage: `url(${featuredNews.image})` }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent" />
-                <div className="absolute top-5 left-5">
-                  <span className="px-4 py-1.5 bg-black text-white text-xs font-semibold rounded-full">
-                    Featured
-                  </span>
-                </div>
+          <Link href={`/news/${featuredNews.slug}`}>
+            <div className="relative h-96 md:h-[500px] rounded-3xl overflow-hidden group cursor-pointer shadow-xl hover:shadow-2xl transition-all duration-500">
+              {/* Full Background Image */}
+              <div
+                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                style={{ backgroundImage: `url(${featuredNews.image})` }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+              
+              {/* Featured Badge - Top Left with glassmorphism */}
+              <div className="absolute top-6 left-6">
+                <span className="px-4 py-2 text-sm font-bold rounded-full bg-white/20 backdrop-blur-md text-white border border-white/30">
+                  ✨ Featured
+                </span>
               </div>
-              <div className="p-8 md:p-12 flex flex-col justify-center bg-white">
-                <div className="flex items-center gap-4 mb-5">
-                  <span className="px-3 py-1.5 bg-gray-100 text-black text-xs font-semibold rounded-full">
-                    {featuredNews.category}
-                  </span>
-                  <span className="text-sm text-gray-400 flex items-center gap-1.5">
-                    <CalendarIcon className="w-4 h-4" />
-                    {featuredNews.date}
-                  </span>
-                </div>
-                <h2 className="text-2xl md:text-3xl font-bold text-black mb-5 leading-tight group-hover:text-gray-700 transition-colors">
+
+              {/* Date Badge - Top Right */}
+              <div className="absolute top-6 right-6">
+                <span className="px-3 py-1.5 text-xs font-bold rounded-full bg-white/20 backdrop-blur-md text-white border border-white/30">
+                  {featuredNews.date}
+                </span>
+              </div>
+
+              {/* Bottom Content */}
+              <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+                {/* Category as subtle text */}
+                <span className="text-sm font-medium text-white/70 uppercase tracking-wider mb-2 block">
+                  {featuredNews.category}
+                </span>
+                
+                <h2 className="text-2xl md:text-4xl font-bold text-white mb-4 leading-tight max-w-3xl">
                   {featuredNews.title}
                 </h2>
-                <p className="text-gray-500 mb-8 leading-relaxed">
+                
+                <p className="text-white/80 mb-6 leading-relaxed max-w-2xl line-clamp-2 md:line-clamp-3">
                   {featuredNews.description}
                 </p>
-                <Button variant="primary" className="w-fit px-6 py-3 text-base">
-                  <span className="flex items-center gap-2">
-                    Read Full Story
-                    <ArrowRightIcon className="w-4 h-4" />
-                  </span>
-                </Button>
+                
+                <div className="flex items-center gap-2 text-white">
+                  <CalendarIcon className="w-5 h-5" />
+                  <span className="text-base font-medium">Read Full Story</span>
+                  <ArrowRightIcon className="w-5 h-5 transition-transform group-hover:translate-x-2" />
+                </div>
               </div>
             </div>
-          </Card>
+          </Link>
         </FadeIn>
       </div>
     </section>

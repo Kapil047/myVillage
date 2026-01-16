@@ -1,14 +1,14 @@
 "use client";
 
-import { FadeIn } from "../common";
+import FadeIn from "./FadeIn";
 
-interface NewsPaginationProps {
+interface PaginationProps {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
 }
 
-export default function NewsPagination({ currentPage, totalPages, onPageChange }: NewsPaginationProps) {
+export default function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) {
   if (totalPages <= 1) return null;
 
   const getPageNumbers = () => {
@@ -33,7 +33,7 @@ export default function NewsPagination({ currentPage, totalPages, onPageChange }
   };
 
   return (
-    <section className="py-12 px-6 bg-white">
+    <section className="py-12 px-6">
       <div className="max-w-6xl mx-auto">
         <FadeIn>
           <div className="flex justify-center items-center gap-2">

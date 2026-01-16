@@ -3,14 +3,14 @@
 import { useState, useEffect } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { Pagination } from "@/components/common";
 import {
   NewsHeroSection,
   NewsCategoryFilter,
   FeaturedNewsSection,
   NewsGridSection,
-  NewsPagination,
 } from "@/components/news";
-import { allNewsItems } from "@/components/news/NewsGridSection";
+import { allNewsItems } from "@/components/news/newsData";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -24,14 +24,12 @@ export default function NewsPage() {
 
   const totalPages = Math.ceil(filteredNews.length / ITEMS_PER_PAGE);
 
-  // Reset to page 1 when category changes
   useEffect(() => {
     setCurrentPage(1);
   }, [activeCategory]);
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
-    // Scroll to news grid
     window.scrollTo({ top: 600, behavior: "smooth" });
   };
 
@@ -49,7 +47,7 @@ export default function NewsPage() {
         currentPage={currentPage}
         itemsPerPage={ITEMS_PER_PAGE}
       />
-      <NewsPagination 
+      <Pagination 
         currentPage={currentPage}
         totalPages={totalPages}
         onPageChange={handlePageChange}
