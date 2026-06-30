@@ -3,18 +3,20 @@
 import Link from "next/link";
 import { FadeIn } from "../common";
 import { CalendarIcon, NewspaperIcon } from "../common/Icons";
-import { allNewsItems } from "./newsData";
+import { NewsItem } from "./newsData";
 
 interface NewsGridSectionProps {
   activeCategory: string;
   currentPage: number;
   itemsPerPage: number;
+  data: NewsItem[];
 }
 
-export default function NewsGridSection({ activeCategory, currentPage, itemsPerPage }: NewsGridSectionProps) {
-  const filteredNews = activeCategory === "all" 
-    ? allNewsItems 
-    : allNewsItems.filter(news => news.category.toLowerCase() === activeCategory);
+export default function NewsGridSection({ activeCategory, currentPage, itemsPerPage, data }: NewsGridSectionProps) {
+
+  const filteredNews = activeCategory === "all"
+    ? data
+    : data.filter(news => news.category.toLowerCase() === activeCategory);
 
   const startIndex = (currentPage - 1) * itemsPerPage;
   const paginatedNews = filteredNews.slice(startIndex, startIndex + itemsPerPage);
@@ -30,7 +32,7 @@ export default function NewsGridSection({ activeCategory, currentPage, itemsPerP
             <h2 className="text-3xl md:text-4xl font-bold text-black">Latest News</h2>
           </div>
         </FadeIn>
-        
+
         {paginatedNews.length === 0 ? (
           <FadeIn>
             <div className="text-center py-16">
@@ -49,10 +51,10 @@ export default function NewsGridSection({ activeCategory, currentPage, itemsPerP
                     {/* Full Background Image */}
                     <div
                       className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                      style={{ backgroundImage: `url(${news.image})` }}
+                      style={{ backgroundImage: `url(${process.env.API_HOST_URL + news.image.url})` }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                    
+
                     {/* Date Badge - Top Right with glassmorphism */}
                     <div className="absolute top-4 right-4">
                       <span className="px-3 py-1.5 text-xs font-bold rounded-full bg-white/20 backdrop-blur-md text-white border border-white/30">
@@ -66,11 +68,11 @@ export default function NewsGridSection({ activeCategory, currentPage, itemsPerP
                       <span className="text-xs font-medium text-white/70 uppercase tracking-wider mb-1 block">
                         {news.category}
                       </span>
-                      
+
                       <h3 className="text-lg font-bold text-white mb-2 line-clamp-2 leading-snug">
                         {news.title}
                       </h3>
-                      
+
                       <div className="flex items-center gap-2 text-white/90">
                         <CalendarIcon className="w-4 h-4" />
                         <span className="text-sm font-medium">Read More</span>

@@ -36,7 +36,7 @@ export default function ContactHeroSection() {
 
         <FadeIn delay={200}>
           <p className="text-lg md:text-xl text-white/85 max-w-2xl mx-auto leading-relaxed drop-shadow-md">
-            Get in touch with Kalirawan Panchayat or send us your message.
+            Get in touch with Sarangpur Panchayat or send us your message.
           </p>
         </FadeIn>
       </div>

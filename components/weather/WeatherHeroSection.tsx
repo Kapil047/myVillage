@@ -37,7 +37,7 @@ export default function WeatherHeroSection() {
 
         <FadeIn delay={200}>
           <p className="text-lg md:text-xl text-white/85 max-w-2xl mx-auto leading-relaxed drop-shadow-md">
-            Live weather updates and latest crop market prices for Kalirawan farmers.
+            Live weather updates and latest crop market prices for Sarangpur farmers.
           </p>
         </FadeIn>
 

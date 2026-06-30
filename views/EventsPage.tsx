@@ -16,21 +16,21 @@ import {
 
 const ITEMS_PER_PAGE = 6;
 
-function EventsPageContent() {
+function EventsPageContent(eventdata: any) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-  
+
   const pageParam = searchParams.get("page");
   const categoryParam = searchParams.get("category");
-  
+
   const currentPage = pageParam ? parseInt(pageParam, 10) : 1;
   const [activeCategory, setActiveCategory] = useState(categoryParam || "all");
 
   const filteredEvents = activeCategory === "all"
-    ? upcomingEvents
-    : upcomingEvents.filter(event => event.category === activeCategory);
-
+    ? eventdata?.eventData?.eventsData
+    : eventdata?.eventData?.eventsData?.filter(event => event.category === activeCategory);
+  console.log(eventdata?.eventData?.eventsData)
   const totalPages = Math.ceil(filteredEvents.length / ITEMS_PER_PAGE);
   const validPage = Math.min(Math.max(1, currentPage), totalPages || 1);
 
@@ -51,7 +51,8 @@ function EventsPageContent() {
         onCategoryChange={handleCategoryChange}
       />
       <div id="upcoming-events">
-        <EventsGridSection 
+        <EventsGridSection
+          eventData={eventdata}
           activeCategory={activeCategory}
           currentPage={validPage}
           itemsPerPage={ITEMS_PER_PAGE}
@@ -67,12 +68,12 @@ function EventsPageContent() {
   );
 }
 
-export default function EventsPage() {
+export default function EventsPage(eventsData: any) {
   return (
     <main className="min-h-screen bg-white">
       <Header />
       <Suspense fallback={<div className="py-12 text-center text-gray-500">Loading...</div>}>
-        <EventsPageContent />
+        <EventsPageContent eventData={eventsData} />
       </Suspense>
       <Footer />
     </main>

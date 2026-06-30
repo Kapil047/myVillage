@@ -10,7 +10,7 @@ export default function MapSection() {
         <SectionHeader
           badge={<><MapPinIcon className="w-4 h-4 inline mr-2" />Location</>}
           title="Find Us on Map"
-          description="Kalirawan, Haryana, India"
+          description="Sarangpur, Haryana, India"
         />
 
         <FadeIn delay={100}>
@@ -25,7 +25,7 @@ export default function MapSection() {
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Kalirawan Village Location"
+                title="Sarangpur Village Location"
                 className="w-full h-full"
               />
             </div>
@@ -33,7 +33,7 @@ export default function MapSection() {
             {/* Location label */}
             <div className="mt-6 text-center">
               <p className="text-gray-600">
-                <span className="font-medium">Address:</span> Kalirawan Village, Hisar District, Haryana, India
+                <span className="font-medium">Address:</span> Sarangpur Village, Hisar District, Haryana, India
               </p>
             </div>
           </div>

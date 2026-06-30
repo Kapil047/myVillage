@@ -3,32 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { FadeIn } from "../common";
 
-const facts = [
-  {
-    value: 2500,
-    suffix: "+",
-    label: "Population",
-    description: "Residents call Kalirawan home",
-  },
-  {
-    value: 1200,
-    suffix: "",
-    label: "Acres",
-    description: "Of fertile agricultural land",
-  },
-  {
-    value: 3,
-    suffix: "",
-    label: "Main Crops",
-    description: "Wheat, Mustard & Rice",
-  },
-  {
-    value: 1,
-    suffix: "",
-    label: "District",
-    description: "Hisar, Haryana",
-  },
-];
+
 
 function useCountUp(end: number, duration: number = 1500, start: boolean = false) {
   const [count, setCount] = useState(0);

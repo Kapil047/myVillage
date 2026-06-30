@@ -21,11 +21,13 @@ After installation, access admin panel at: `http://localhost:1337/admin`
 ## 🏗️ Content Architecture Overview
 
 ### Single Types (Global Settings)
+
 1. **Homepage** - Hero section, CTA banner content
 2. **Village Info** - About village, stats, panchayat head
 3. **Site Settings** - Logo, footer, contact info
 
 ### Collection Types
+
 1. **News Articles**
 2. **Events**
 3. **Directory Entries**
@@ -41,6 +43,7 @@ After installation, access admin panel at: `http://localhost:1337/admin`
 13. **Features**
 
 ### Components (Reusable)
+
 1. **shared.hero-slide**
 2. **shared.seo**
 3. **shared.social-link**
@@ -55,20 +58,21 @@ After installation, access admin panel at: `http://localhost:1337/admin`
 
 **Admin Path:** Content-Type Builder → Create new single type → "Homepage"
 
-| Field Name | Field Type | Options |
-|------------|-----------|---------|
-| heroTitle | Text | Required |
-| heroSubtitle | Text | Required |
-| heroBadgeText | Text | |
-| heroButtonPrimary | Text | Default: "Get Started" |
-| heroButtonSecondary | Text | Default: "Learn More" |
-| heroSlides | Component (repeatable) | shared.hero-slide |
-| ctaTitle | Text | Required |
-| ctaDescription | Text | |
-| ctaButtonText | Text | Default: "Get Started" |
-| seo | Component | shared.seo |
+| Field Name          | Field Type             | Options                |
+| ------------------- | ---------------------- | ---------------------- |
+| heroTitle           | Text                   | Required               |
+| heroSubtitle        | Text                   | Required               |
+| heroBadgeText       | Text                   |                        |
+| heroButtonPrimary   | Text                   | Default: "Get Started" |
+| heroButtonSecondary | Text                   | Default: "Learn More"  |
+| heroSlides          | Component (repeatable) | shared.hero-slide      |
+| ctaTitle            | Text                   | Required               |
+| ctaDescription      | Text                   |                        |
+| ctaButtonText       | Text                   | Default: "Get Started" |
+| seo                 | Component              | shared.seo             |
 
-**API Route:** 
+**API Route:**
+
 ```
 GET  /api/homepage?populate=*
 ```
@@ -77,21 +81,22 @@ GET  /api/homepage?populate=*
 
 ### 2. Village Info (`api::village-info.village-info`)
 
-| Field Name | Field Type | Options |
-|------------|-----------|---------|
-| villageName | Text | Required, Default: "Kalirawan" |
-| description | Rich Text | Required |
-| population | Text | e.g., "2,500+" |
-| area | Text | e.g., "1,200 acres" |
-| mainCrops | Text | e.g., "Wheat, Mustard, Rice" |
-| panchayatHeadName | Text | Required |
-| panchayatHeadPhoto | Media (Single) | |
-| mapEmbedUrl | Text | Google Maps embed URL |
-| address | Text | Full address |
-| state | Text | Default: "Haryana" |
-| district | Text | |
+| Field Name         | Field Type     | Options                        |
+| ------------------ | -------------- | ------------------------------ |
+| villageName        | Text           | Required, Default: "Sarangpur" |
+| description        | Rich Text      | Required                       |
+| population         | Text           | e.g., "2,500+"                 |
+| area               | Text           | e.g., "1,200 acres"            |
+| mainCrops          | Text           | e.g., "Wheat, Mustard, Rice"   |
+| panchayatHeadName  | Text           | Required                       |
+| panchayatHeadPhoto | Media (Single) |                                |
+| mapEmbedUrl        | Text           | Google Maps embed URL          |
+| address            | Text           | Full address                   |
+| state              | Text           | Default: "Haryana"             |
+| district           | Text           |                                |
 
 **API Route:**
+
 ```
 GET  /api/village-info?populate=*
 ```
@@ -100,18 +105,19 @@ GET  /api/village-info?populate=*
 
 ### 3. Site Settings (`api::site-setting.site-setting`)
 
-| Field Name | Field Type | Options |
-|------------|-----------|---------|
-| siteName | Text | Required, Default: "Smart Village" |
-| tagline | Text | |
-| logo | Media (Single) | |
-| footerDescription | Text | |
-| copyrightText | Text | |
-| socialLinks | Component (repeatable) | shared.social-link |
-| contactEmail | Email | |
-| contactPhone | Text | |
+| Field Name        | Field Type             | Options                            |
+| ----------------- | ---------------------- | ---------------------------------- |
+| siteName          | Text                   | Required, Default: "Smart Village" |
+| tagline           | Text                   |                                    |
+| logo              | Media (Single)         |                                    |
+| footerDescription | Text                   |                                    |
+| copyrightText     | Text                   |                                    |
+| socialLinks       | Component (repeatable) | shared.social-link                 |
+| contactEmail      | Email                  |                                    |
+| contactPhone      | Text                   |                                    |
 
 **API Route:**
+
 ```
 GET  /api/site-setting?populate=*
 ```
@@ -122,21 +128,22 @@ GET  /api/site-setting?populate=*
 
 ### 1. News Articles (`api::news-article.news-article`)
 
-| Field Name | Field Type | Options |
-|------------|-----------|---------|
-| title | Text | Required, Unique |
-| slug | UID | Target: title, Required |
-| description | Text | Required, Max 300 chars |
-| content | Rich Text | Required |
-| category | Enumeration | Values: Panchayat, Events, Farming, Schemes, Health, Education |
-| date | Date | Required |
-| image | Media (Single) | Required |
-| readTime | Text | e.g., "4 min read" |
-| isFeatured | Boolean | Default: false |
-| publishedAt | DateTime | |
-| seo | Component | shared.seo |
+| Field Name  | Field Type     | Options                                                        |
+| ----------- | -------------- | -------------------------------------------------------------- |
+| title       | Text           | Required, Unique                                               |
+| slug        | UID            | Target: title, Required                                        |
+| description | Text           | Required, Max 300 chars                                        |
+| content     | Rich Text      | Required                                                       |
+| category    | Enumeration    | Values: Panchayat, Events, Farming, Schemes, Health, Education |
+| date        | Date           | Required                                                       |
+| image       | Media (Single) | Required                                                       |
+| readTime    | Text           | e.g., "4 min read"                                             |
+| isFeatured  | Boolean        | Default: false                                                 |
+| publishedAt | DateTime       |                                                                |
+| seo         | Component      | shared.seo                                                     |
 
 **API Routes:**
+
 ```
 GET    /api/news-articles                              # List all
 GET    /api/news-articles?populate=*                   # With relations
@@ -154,24 +161,25 @@ DELETE /api/news-articles/:id                          # Delete
 
 ### 2. Events (`api::event.event`)
 
-| Field Name | Field Type | Options |
-|------------|-----------|---------|
-| title | Text | Required |
-| slug | UID | Target: title, Required |
-| date | Date | Required |
-| time | Text | e.g., "08:00 AM" |
-| location | Text | Required |
-| description | Text | Required |
-| fullContent | Rich Text | |
-| image | Media (Single) | Required |
-| category | Enumeration | Values: festival, panchayat, health, community |
-| rsvpCount | Integer | Default: 0 |
-| isPast | Boolean | Default: false |
-| organizer | Text | |
-| contactPhone | Text | |
-| seo | Component | shared.seo |
+| Field Name   | Field Type     | Options                                        |
+| ------------ | -------------- | ---------------------------------------------- |
+| title        | Text           | Required                                       |
+| slug         | UID            | Target: title, Required                        |
+| date         | Date           | Required                                       |
+| time         | Text           | e.g., "08:00 AM"                               |
+| location     | Text           | Required                                       |
+| description  | Text           | Required                                       |
+| fullContent  | Rich Text      |                                                |
+| image        | Media (Single) | Required                                       |
+| category     | Enumeration    | Values: festival, panchayat, health, community |
+| rsvpCount    | Integer        | Default: 0                                     |
+| isPast       | Boolean        | Default: false                                 |
+| organizer    | Text           |                                                |
+| contactPhone | Text           |                                                |
+| seo          | Component      | shared.seo                                     |
 
 **API Routes:**
+
 ```
 GET    /api/events                                     # List all
 GET    /api/events?populate=*                          # With all relations
@@ -190,21 +198,22 @@ DELETE /api/events/:id                                 # Delete
 
 ### 3. Directory Entries (`api::directory-entry.directory-entry`)
 
-| Field Name | Field Type | Options |
-|------------|-----------|---------|
-| name | Text | Required |
-| nickname | Text | |
-| category | Enumeration | Values: doctor, emergency, shop, villager |
-| phone | Text | Required |
-| description | Text | |
-| photo | Media (Single) | |
-| address | Text | |
-| specialization | Text | For doctors |
-| timings | Text | e.g., "9 AM - 6 PM" |
-| isVerified | Boolean | Default: false |
-| order | Integer | For sorting |
+| Field Name     | Field Type     | Options                                   |
+| -------------- | -------------- | ----------------------------------------- |
+| name           | Text           | Required                                  |
+| nickname       | Text           |                                           |
+| category       | Enumeration    | Values: doctor, emergency, shop, villager |
+| phone          | Text           | Required                                  |
+| description    | Text           |                                           |
+| photo          | Media (Single) |                                           |
+| address        | Text           |                                           |
+| specialization | Text           | For doctors                               |
+| timings        | Text           | e.g., "9 AM - 6 PM"                       |
+| isVerified     | Boolean        | Default: false                            |
+| order          | Integer        | For sorting                               |
 
 **API Routes:**
+
 ```
 GET    /api/directory-entries                          # List all
 GET    /api/directory-entries?populate=*               # With photo
@@ -221,16 +230,17 @@ DELETE /api/directory-entries/:id                      # Delete
 
 ### 4. Emergency Contacts (`api::emergency-contact.emergency-contact`)
 
-| Field Name | Field Type | Options |
-|------------|-----------|---------|
-| name | Text | Required |
-| phone | Text | Required |
-| icon | Enumeration | Values: shield, ambulance, fire, building, phone |
-| description | Text | |
-| isActive | Boolean | Default: true |
-| order | Integer | For display order |
+| Field Name  | Field Type  | Options                                          |
+| ----------- | ----------- | ------------------------------------------------ |
+| name        | Text        | Required                                         |
+| phone       | Text        | Required                                         |
+| icon        | Enumeration | Values: shield, ambulance, fire, building, phone |
+| description | Text        |                                                  |
+| isActive    | Boolean     | Default: true                                    |
+| order       | Integer     | For display order                                |
 
 **API Routes:**
+
 ```
 GET    /api/emergency-contacts                         # List all
 GET    /api/emergency-contacts?filters[isActive][$eq]=true  # Active only
@@ -244,17 +254,18 @@ DELETE /api/emergency-contacts/:id                     # Delete
 
 ### 5. Services (`api::service.service`)
 
-| Field Name | Field Type | Options |
-|------------|-----------|---------|
-| title | Text | Required |
-| description | Text | Required |
-| icon | Enumeration | Values: seedling, store, coins, sun-cloud, truck, tractor |
-| slug | UID | Target: title |
-| fullDescription | Rich Text | |
-| isActive | Boolean | Default: true |
-| order | Integer | For display order |
+| Field Name      | Field Type  | Options                                                   |
+| --------------- | ----------- | --------------------------------------------------------- |
+| title           | Text        | Required                                                  |
+| description     | Text        | Required                                                  |
+| icon            | Enumeration | Values: seedling, store, coins, sun-cloud, truck, tractor |
+| slug            | UID         | Target: title                                             |
+| fullDescription | Rich Text   |                                                           |
+| isActive        | Boolean     | Default: true                                             |
+| order           | Integer     | For display order                                         |
 
 **API Routes:**
+
 ```
 GET    /api/services                                   # List all
 GET    /api/services?filters[isActive][$eq]=true       # Active only
@@ -269,21 +280,22 @@ DELETE /api/services/:id                               # Delete
 
 ### 6. Farmers (`api::farmer.farmer`)
 
-| Field Name | Field Type | Options |
-|------------|-----------|---------|
-| name | Text | Required |
-| crop | Text | Required |
-| location | Text | Required |
-| icon | Enumeration | Values: wheat, vegetables, leaf, grapes |
-| rating | Decimal | Min: 0, Max: 5 |
-| photo | Media (Single) | |
-| phone | Text | |
-| bio | Text | |
-| isFeatured | Boolean | Default: false |
-| farmSize | Text | e.g., "5 acres" |
-| experience | Text | e.g., "15 years" |
+| Field Name | Field Type     | Options                                 |
+| ---------- | -------------- | --------------------------------------- |
+| name       | Text           | Required                                |
+| crop       | Text           | Required                                |
+| location   | Text           | Required                                |
+| icon       | Enumeration    | Values: wheat, vegetables, leaf, grapes |
+| rating     | Decimal        | Min: 0, Max: 5                          |
+| photo      | Media (Single) |                                         |
+| phone      | Text           |                                         |
+| bio        | Text           |                                         |
+| isFeatured | Boolean        | Default: false                          |
+| farmSize   | Text           | e.g., "5 acres"                         |
+| experience | Text           | e.g., "15 years"                        |
 
 **API Routes:**
+
 ```
 GET    /api/farmers                                    # List all
 GET    /api/farmers?populate=*                         # With photo
@@ -299,18 +311,19 @@ DELETE /api/farmers/:id                                # Delete
 
 ### 7. Panchayat Notices (`api::panchayat-notice.panchayat-notice`)
 
-| Field Name | Field Type | Options |
-|------------|-----------|---------|
-| title | Text | Required |
-| description | Text | Required |
-| date | Date | Required |
-| priority | Enumeration | Values: high, medium, low |
-| fullContent | Rich Text | |
-| attachment | Media (Single) | PDF/Document |
-| isActive | Boolean | Default: true |
-| expiryDate | Date | |
+| Field Name  | Field Type     | Options                   |
+| ----------- | -------------- | ------------------------- |
+| title       | Text           | Required                  |
+| description | Text           | Required                  |
+| date        | Date           | Required                  |
+| priority    | Enumeration    | Values: high, medium, low |
+| fullContent | Rich Text      |                           |
+| attachment  | Media (Single) | PDF/Document              |
+| isActive    | Boolean        | Default: true             |
+| expiryDate  | Date           |                           |
 
 **API Routes:**
+
 ```
 GET    /api/panchayat-notices                          # List all
 GET    /api/panchayat-notices?populate=*               # With attachment
@@ -327,18 +340,19 @@ DELETE /api/panchayat-notices/:id                      # Delete
 
 ### 8. Health Education Tips (`api::health-tip.health-tip`)
 
-| Field Name | Field Type | Options |
-|------------|-----------|---------|
-| title | Text | Required |
-| description | Text | Required |
-| category | Enumeration | Values: Health, Education |
-| icon | Enumeration | Values: hospital, book, salad, graduation, lightbulb |
-| fullContent | Rich Text | |
-| image | Media (Single) | |
-| isActive | Boolean | Default: true |
-| order | Integer | |
+| Field Name  | Field Type     | Options                                              |
+| ----------- | -------------- | ---------------------------------------------------- |
+| title       | Text           | Required                                             |
+| description | Text           | Required                                             |
+| category    | Enumeration    | Values: Health, Education                            |
+| icon        | Enumeration    | Values: hospital, book, salad, graduation, lightbulb |
+| fullContent | Rich Text      |                                                      |
+| image       | Media (Single) |                                                      |
+| isActive    | Boolean        | Default: true                                        |
+| order       | Integer        |                                                      |
 
 **API Routes:**
+
 ```
 GET    /api/health-tips                                # List all
 GET    /api/health-tips?populate=*                     # With image
@@ -354,21 +368,22 @@ DELETE /api/health-tips/:id                            # Delete
 
 ### 9. Crop Rates / Mandi Prices (`api::crop-rate.crop-rate`)
 
-| Field Name | Field Type | Options |
-|------------|-----------|---------|
-| crop | Text | Required |
-| cropHindi | Text | Hindi name |
-| price | Integer | Required (in ₹) |
-| unit | Text | Default: "quintal" |
-| trend | Enumeration | Values: up, down, stable |
-| change | Integer | Price change amount |
-| mandi | Text | Required |
-| image | Media (Single) | |
-| description | Text | |
-| oldRates | Component (repeatable) | weather.old-rate |
-| lastUpdated | DateTime | |
+| Field Name  | Field Type             | Options                  |
+| ----------- | ---------------------- | ------------------------ |
+| crop        | Text                   | Required                 |
+| cropHindi   | Text                   | Hindi name               |
+| price       | Integer                | Required (in ₹)          |
+| unit        | Text                   | Default: "quintal"       |
+| trend       | Enumeration            | Values: up, down, stable |
+| change      | Integer                | Price change amount      |
+| mandi       | Text                   | Required                 |
+| image       | Media (Single)         |                          |
+| description | Text                   |                          |
+| oldRates    | Component (repeatable) | weather.old-rate         |
+| lastUpdated | DateTime               |                          |
 
 **API Routes:**
+
 ```
 GET    /api/crop-rates                                 # List all
 GET    /api/crop-rates?populate=*                      # With oldRates & image
@@ -385,20 +400,21 @@ DELETE /api/crop-rates/:id                             # Delete
 
 ### 10. Weather Forecasts (`api::weather-forecast.weather-forecast`)
 
-| Field Name | Field Type | Options |
-|------------|-----------|---------|
-| date | Date | Required, Unique |
-| day | Text | e.g., "Monday" |
-| highTemp | Integer | Required |
-| lowTemp | Integer | Required |
-| condition | Enumeration | Values: sunny, cloudy, partly-cloudy, rainy, stormy |
-| humidity | Integer | Percentage |
-| windSpeed | Integer | km/h |
-| feelsLike | Integer | |
-| location | Text | Default: "Kalirawan, Haryana" |
-| isToday | Boolean | Default: false |
+| Field Name | Field Type  | Options                                             |
+| ---------- | ----------- | --------------------------------------------------- |
+| date       | Date        | Required, Unique                                    |
+| day        | Text        | e.g., "Monday"                                      |
+| highTemp   | Integer     | Required                                            |
+| lowTemp    | Integer     | Required                                            |
+| condition  | Enumeration | Values: sunny, cloudy, partly-cloudy, rainy, stormy |
+| humidity   | Integer     | Percentage                                          |
+| windSpeed  | Integer     | km/h                                                |
+| feelsLike  | Integer     |                                                     |
+| location   | Text        | Default: "Sarangpur, Haryana"                       |
+| isToday    | Boolean     | Default: false                                      |
 
 **API Routes:**
+
 ```
 GET    /api/weather-forecasts                          # List all
 GET    /api/weather-forecasts?filters[isToday][$eq]=true  # Today's weather
@@ -413,18 +429,19 @@ DELETE /api/weather-forecasts/:id                      # Delete
 
 ### 11. Festivals & Culture (`api::festival.festival`)
 
-| Field Name | Field Type | Options |
-|------------|-----------|---------|
-| title | Text | Required |
-| description | Text | Required |
-| image | Media (Single) | Required |
-| category | Enumeration | Values: Festival, Annual Event, Community |
-| month | Enumeration | Values: January, February, ... December |
-| fullContent | Rich Text | |
-| gallery | Media (Multiple) | |
-| isActive | Boolean | Default: true |
+| Field Name  | Field Type       | Options                                   |
+| ----------- | ---------------- | ----------------------------------------- |
+| title       | Text             | Required                                  |
+| description | Text             | Required                                  |
+| image       | Media (Single)   | Required                                  |
+| category    | Enumeration      | Values: Festival, Annual Event, Community |
+| month       | Enumeration      | Values: January, February, ... December   |
+| fullContent | Rich Text        |                                           |
+| gallery     | Media (Multiple) |                                           |
+| isActive    | Boolean          | Default: true                             |
 
 **API Routes:**
+
 ```
 GET    /api/festivals                                  # List all
 GET    /api/festivals?populate=*                       # With images
@@ -439,16 +456,17 @@ DELETE /api/festivals/:id                              # Delete
 
 ### 12. Live Stats (`api::live-stat.live-stat`)
 
-| Field Name | Field Type | Options |
-|------------|-----------|---------|
-| label | Text | Required |
-| value | Integer | Required |
-| suffix | Text | e.g., "+" |
-| icon | Enumeration | Values: users, updates, calendar, store |
-| order | Integer | For display order |
-| isActive | Boolean | Default: true |
+| Field Name | Field Type  | Options                                 |
+| ---------- | ----------- | --------------------------------------- |
+| label      | Text        | Required                                |
+| value      | Integer     | Required                                |
+| suffix     | Text        | e.g., "+"                               |
+| icon       | Enumeration | Values: users, updates, calendar, store |
+| order      | Integer     | For display order                       |
+| isActive   | Boolean     | Default: true                           |
 
 **API Routes:**
+
 ```
 GET    /api/live-stats                                 # List all
 GET    /api/live-stats?filters[isActive][$eq]=true&sort=order:asc  # Active, sorted
@@ -461,16 +479,17 @@ DELETE /api/live-stats/:id                             # Delete
 
 ### 13. Features (`api::feature.feature`)
 
-| Field Name | Field Type | Options |
-|------------|-----------|---------|
-| title | Text | Required |
-| description | Text | Required |
-| icon | Enumeration | Values: newspaper, calendar, phone-call, cloud-sun |
-| link | Text | URL path |
-| order | Integer | |
-| isActive | Boolean | Default: true |
+| Field Name  | Field Type  | Options                                            |
+| ----------- | ----------- | -------------------------------------------------- |
+| title       | Text        | Required                                           |
+| description | Text        | Required                                           |
+| icon        | Enumeration | Values: newspaper, calendar, phone-call, cloud-sun |
+| link        | Text        | URL path                                           |
+| order       | Integer     |                                                    |
+| isActive    | Boolean     | Default: true                                      |
 
 **API Routes:**
+
 ```
 GET    /api/features                                   # List all
 GET    /api/features?filters[isActive][$eq]=true&sort=order:asc  # Active, sorted
@@ -487,10 +506,10 @@ DELETE /api/features/:id                               # Delete
 
 **Path:** `src/components/shared/hero-slide.json`
 
-| Field Name | Field Type | Options |
-|------------|-----------|---------|
-| image | Media (Single) | Required |
-| alt | Text | Required |
+| Field Name | Field Type     | Options  |
+| ---------- | -------------- | -------- |
+| image      | Media (Single) | Required |
+| alt        | Text           | Required |
 
 ---
 
@@ -498,12 +517,12 @@ DELETE /api/features/:id                               # Delete
 
 **Path:** `src/components/shared/seo.json`
 
-| Field Name | Field Type | Options |
-|------------|-----------|---------|
-| metaTitle | Text | Max 60 chars |
-| metaDescription | Text | Max 160 chars |
-| ogImage | Media (Single) | |
-| keywords | Text | Comma separated |
+| Field Name      | Field Type     | Options         |
+| --------------- | -------------- | --------------- |
+| metaTitle       | Text           | Max 60 chars    |
+| metaDescription | Text           | Max 160 chars   |
+| ogImage         | Media (Single) |                 |
+| keywords        | Text           | Comma separated |
 
 ---
 
@@ -511,10 +530,10 @@ DELETE /api/features/:id                               # Delete
 
 **Path:** `src/components/shared/social-link.json`
 
-| Field Name | Field Type | Options |
-|------------|-----------|---------|
-| platform | Enumeration | Values: facebook, twitter, instagram, youtube, whatsapp |
-| url | Text | Required |
+| Field Name | Field Type  | Options                                                 |
+| ---------- | ----------- | ------------------------------------------------------- |
+| platform   | Enumeration | Values: facebook, twitter, instagram, youtube, whatsapp |
+| url        | Text        | Required                                                |
 
 ---
 
@@ -522,10 +541,10 @@ DELETE /api/features/:id                               # Delete
 
 **Path:** `src/components/weather/old-rate.json`
 
-| Field Name | Field Type | Options |
-|------------|-----------|---------|
-| date | Text | Required, e.g., "15 Jan" |
-| price | Integer | Required |
+| Field Name | Field Type | Options                  |
+| ---------- | ---------- | ------------------------ |
+| date       | Text       | Required, e.g., "15 Jan" |
+| price      | Integer    | Required                 |
 
 ---
 
@@ -535,35 +554,37 @@ Go to **Settings → Users & Permissions → Roles → Public**
 
 Enable these permissions for public access:
 
-| Content Type | find | findOne |
-|--------------|------|---------|
-| Homepage | ✅ | ✅ |
-| Village Info | ✅ | ✅ |
-| Site Settings | ✅ | ✅ |
-| News Articles | ✅ | ✅ |
-| Events | ✅ | ✅ |
-| Directory Entries | ✅ | ✅ |
-| Emergency Contacts | ✅ | ✅ |
-| Services | ✅ | ✅ |
-| Farmers | ✅ | ✅ |
-| Panchayat Notices | ✅ | ✅ |
-| Health Tips | ✅ | ✅ |
-| Crop Rates | ✅ | ✅ |
-| Weather Forecasts | ✅ | ✅ |
-| Festivals | ✅ | ✅ |
-| Live Stats | ✅ | ✅ |
-| Features | ✅ | ✅ |
+| Content Type       | find | findOne |
+| ------------------ | ---- | ------- |
+| Homepage           | ✅   | ✅      |
+| Village Info       | ✅   | ✅      |
+| Site Settings      | ✅   | ✅      |
+| News Articles      | ✅   | ✅      |
+| Events             | ✅   | ✅      |
+| Directory Entries  | ✅   | ✅      |
+| Emergency Contacts | ✅   | ✅      |
+| Services           | ✅   | ✅      |
+| Farmers            | ✅   | ✅      |
+| Panchayat Notices  | ✅   | ✅      |
+| Health Tips        | ✅   | ✅      |
+| Crop Rates         | ✅   | ✅      |
+| Weather Forecasts  | ✅   | ✅      |
+| Festivals          | ✅   | ✅      |
+| Live Stats         | ✅   | ✅      |
+| Features           | ✅   | ✅      |
 
 ---
 
 ## 🌐 Complete API Endpoints Reference
 
 ### Base URL
+
 ```
 http://localhost:1337/api
 ```
 
 ### Single Types
+
 ```
 GET /api/homepage?populate=*
 GET /api/village-info?populate=*
@@ -571,6 +592,7 @@ GET /api/site-setting?populate=*
 ```
 
 ### Collection Types - Full CRUD
+
 ```
 # News
 GET    /api/news-articles?populate=*&sort=date:desc&pagination[limit]=10
@@ -623,6 +645,7 @@ GET    /api/features?filters[isActive][$eq]=true&sort=order:asc
 ## 📱 Query Parameters Cheatsheet
 
 ### Filtering
+
 ```
 ?filters[field][$eq]=value        # Equal
 ?filters[field][$ne]=value        # Not equal
@@ -635,6 +658,7 @@ GET    /api/features?filters[isActive][$eq]=true&sort=order:asc
 ```
 
 ### Sorting
+
 ```
 ?sort=field:asc                   # Ascending
 ?sort=field:desc                  # Descending
@@ -642,12 +666,14 @@ GET    /api/features?filters[isActive][$eq]=true&sort=order:asc
 ```
 
 ### Pagination
+
 ```
 ?pagination[page]=1&pagination[pageSize]=10
 ?pagination[start]=0&pagination[limit]=10
 ```
 
 ### Population (Relations)
+
 ```
 ?populate=*                       # All relations
 ?populate[0]=image&populate[1]=seo  # Specific relations
@@ -661,12 +687,13 @@ GET    /api/features?filters[isActive][$eq]=true&sort=order:asc
 Create `lib/strapi.ts`:
 
 ```typescript
-const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337';
+const STRAPI_URL =
+  process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
 
 export async function fetchAPI(path: string, options = {}) {
   const defaultOptions = {
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
   };
 
@@ -683,11 +710,13 @@ export async function fetchAPI(path: string, options = {}) {
 
 // Example usage functions
 export async function getHomepage() {
-  return fetchAPI('/homepage?populate=*');
+  return fetchAPI("/homepage?populate=*");
 }
 
 export async function getNewsArticles(limit = 10) {
-  return fetchAPI(`/news-articles?populate=*&sort=date:desc&pagination[limit]=${limit}`);
+  return fetchAPI(
+    `/news-articles?populate=*&sort=date:desc&pagination[limit]=${limit}`,
+  );
 }
 
 export async function getNewsBySlug(slug: string) {
@@ -695,19 +724,23 @@ export async function getNewsBySlug(slug: string) {
 }
 
 export async function getUpcomingEvents() {
-  return fetchAPI('/events?populate=*&filters[isPast][$eq]=false&sort=date:asc');
+  return fetchAPI(
+    "/events?populate=*&filters[isPast][$eq]=false&sort=date:asc",
+  );
 }
 
 export async function getDirectoryByCategory(category: string) {
-  return fetchAPI(`/directory-entries?filters[category][$eq]=${category}&populate=*`);
+  return fetchAPI(
+    `/directory-entries?filters[category][$eq]=${category}&populate=*`,
+  );
 }
 
 export async function getCropRates() {
-  return fetchAPI('/crop-rates?populate=*');
+  return fetchAPI("/crop-rates?populate=*");
 }
 
 export async function getWeatherForecast() {
-  return fetchAPI('/weather-forecasts?sort=date:asc&pagination[limit]=5');
+  return fetchAPI("/weather-forecasts?sort=date:asc&pagination[limit]=5");
 }
 ```
 

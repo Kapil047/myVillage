@@ -11,24 +11,24 @@ import {
   FeaturedNewsSection,
   NewsGridSection,
 } from "@/components/news";
-import { allNewsItems } from "@/components/news/newsData";
 
 const ITEMS_PER_PAGE = 6;
 
-function NewsPageContent() {
+function NewsPageContent({ data }: any) {
+  console.log(data)
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-  
+
   const pageParam = searchParams.get("page");
   const categoryParam = searchParams.get("category");
-  
+
   const currentPage = pageParam ? parseInt(pageParam, 10) : 1;
   const [activeCategory, setActiveCategory] = useState(categoryParam || "all");
 
   const filteredNews = activeCategory === "all"
-    ? allNewsItems
-    : allNewsItems.filter(news => news.category.toLowerCase() === activeCategory);
+    ? data
+    : data.filter((news: any) => news.category.toLowerCase() === activeCategory);
 
   const totalPages = Math.ceil(filteredNews.length / ITEMS_PER_PAGE);
   const validPage = Math.min(Math.max(1, currentPage), totalPages || 1);
@@ -45,17 +45,18 @@ function NewsPageContent() {
   return (
     <>
       <NewsHeroSection />
-      <NewsCategoryFilter 
-        activeCategory={activeCategory} 
-        onCategoryChange={handleCategoryChange} 
+      <NewsCategoryFilter
+        activeCategory={activeCategory}
+        onCategoryChange={handleCategoryChange}
       />
       <FeaturedNewsSection />
-      <NewsGridSection 
+      <NewsGridSection
+        data={data}
         activeCategory={activeCategory}
         currentPage={validPage}
         itemsPerPage={ITEMS_PER_PAGE}
       />
-      <Pagination 
+      <Pagination
         currentPage={validPage}
         totalPages={totalPages}
       />
@@ -63,12 +64,12 @@ function NewsPageContent() {
   );
 }
 
-export default function NewsPage() {
+export default function NewsPage({ data }: any) {
   return (
     <main className="min-h-screen bg-white">
       <Header />
       <Suspense fallback={<div className="py-12 text-center text-gray-500">Loading...</div>}>
-        <NewsPageContent />
+        <NewsPageContent data={data} />
       </Suspense>
       <Footer />
     </main>

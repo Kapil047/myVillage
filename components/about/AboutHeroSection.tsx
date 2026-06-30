@@ -29,7 +29,7 @@ export default function AboutHeroSection() {
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight tracking-tight drop-shadow-lg">
             About
             <span className="block bg-gradient-to-r from-white via-gray-200 to-white bg-clip-text text-transparent">
-              Kalirawan
+              Sarangpur
             </span>
           </h1>
         </FadeIn>

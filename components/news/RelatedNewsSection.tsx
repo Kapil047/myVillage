@@ -6,12 +6,12 @@ import Link from "next/link";
 import { NewsItem } from "./newsData";
 
 interface RelatedNewsSectionProps {
-  news: NewsItem[];
+  news: any;
   currentSlug: string;
 }
 
 export default function RelatedNewsSection({ news, currentSlug }: RelatedNewsSectionProps) {
-  const relatedNews = news.filter(item => item.slug !== currentSlug).slice(0, 3);
+  const relatedNews = news.filter((item:any) => item.slug !== currentSlug).slice(0, 3);
 
   if (relatedNews.length === 0) return null;
 
@@ -28,7 +28,7 @@ export default function RelatedNewsSection({ news, currentSlug }: RelatedNewsSec
         </FadeIn>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {relatedNews.map((item, index) => (
+          {relatedNews.map((item:any, index:any) => (
             <FadeIn key={item.id} delay={index * 100}>
               <Link href={`/news/${item.slug}`}>
                 <div className="relative h-72 rounded-3xl overflow-hidden group cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">

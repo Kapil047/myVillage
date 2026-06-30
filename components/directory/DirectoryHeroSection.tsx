@@ -34,7 +34,7 @@ export default function DirectoryHeroSection() {
 
         <FadeIn delay={200}>
           <p className="text-lg md:text-xl text-white/85 max-w-2xl mx-auto leading-relaxed drop-shadow-md">
-            Find doctors, emergency numbers, and local shops in Kalirawan.
+            Find doctors, emergency numbers, and local shops in Sarangpur.
           </p>
         </FadeIn>
 

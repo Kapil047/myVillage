@@ -7,7 +7,7 @@ const officeDetails = [
   {
     icon: MapPinIcon,
     label: "Address",
-    value: "Kalirawan Village, Haryana",
+    value: "Sarangpur Village, Haryana",
   },
   {
     icon: PhoneIcon,
@@ -17,7 +17,7 @@ const officeDetails = [
   {
     icon: MailIcon,
     label: "Email",
-    value: "panchayat@kalirawan.in",
+    value: "panchayat@Sarangpur.in",
   },
   {
     icon: ClockIcon,

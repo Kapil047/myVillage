@@ -28,7 +28,7 @@ export default function CurrentWeatherSection() {
                   <div className="flex items-center justify-between mb-8">
                     <div className="flex items-center gap-2 text-white/70">
                       <MapPinIcon className="w-4 h-4" />
-                      <span className="text-sm font-medium">Kalirawan, Haryana</span>
+                      <span className="text-sm font-medium">Sarangpur, Haryana</span>
                     </div>
                     <span className="flex items-center gap-1.5 px-2.5 py-1 bg-white/10 rounded-full">
                       <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />

@@ -9,7 +9,7 @@ export default function VillageOverviewSection() {
         <SectionHeader
           badge="Our Story"
           title="Our Village"
-          description="A glimpse into the heart of Kalirawan"
+          description="A glimpse into the heart of Sarangpur"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -17,17 +17,17 @@ export default function VillageOverviewSection() {
           <FadeIn delay={100}>
             <div className="space-y-6">
               <p className="text-gray-700 text-lg leading-relaxed">
-                Kalirawan is a vibrant village nestled in the heart of Haryana, India. 
+                Sarangpur is a vibrant village nestled in the heart of Haryana, India. 
                 Our village has a rich history spanning generations, with deep roots in 
                 agricultural traditions and community values.
               </p>
               <p className="text-gray-600 leading-relaxed">
-                The fertile lands of Kalirawan have been home to hardworking farmers 
+                The fertile lands of Sarangpur have been home to hardworking farmers 
                 who cultivate wheat, mustard, and rice. Our farming culture is not just 
                 an occupation—it&apos;s a way of life passed down through generations.
               </p>
               <p className="text-gray-600 leading-relaxed">
-                Community life in Kalirawan is built on strong bonds of togetherness. 
+                Community life in Sarangpur is built on strong bonds of togetherness. 
                 From celebrating festivals together to supporting each other during 
                 harvests, our village exemplifies the spirit of rural India. Every 
                 family here is part of one large extended family.

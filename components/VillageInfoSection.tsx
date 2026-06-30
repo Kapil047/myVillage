@@ -32,9 +32,9 @@ export default function VillageInfoSection() {
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className={`transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">About Kalirawan Village</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">About Sarangpur Village</h2>
             <p className="text-gray-600 leading-relaxed text-lg">
-              Kalirawan is an agriculture-based village in Haryana with over 2,500 residents. The village is known for its farming culture, strong community bonds, and growing digital awareness. This platform connects villagers with important information, services, and opportunities in one simple place.
+              Sarangpur is an agriculture-based village in Haryana with over 2,500 residents. The village is known for its farming culture, strong community bonds, and growing digital awareness. This platform connects villagers with important information, services, and opportunities in one simple place.
             </p>
           </div>
 

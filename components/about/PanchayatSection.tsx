@@ -1,6 +1,7 @@
 "use client";
 
-import { FadeIn, SectionHeader } from "../common";
+import { villageInfo, sarpanchInfo } from "@/app/helper/villageData";
+import { FadeIn, SectionHeader } from "../common"; 
 
 export default function PanchayatSection() {
   return (
@@ -8,7 +9,7 @@ export default function PanchayatSection() {
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           badge="Leadership"
-          title="Village Panchayat"
+          title={`${villageInfo.name} Village Panchayat`}
           description="Meet the elected representatives serving our community"
         />
 
@@ -20,28 +21,29 @@ export default function PanchayatSection() {
                 <div
                   className="w-full h-full bg-cover bg-center"
                   style={{
-                    backgroundImage: `url(https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80)`,
+                    backgroundImage: `url(${sarpanchInfo.photoUrl})`,
                   }}
                 />
               </div>
 
               {/* Name */}
               <h3 className="text-2xl font-bold text-gray-900 mb-2">
-                Shri Rampal Singh
+                {sarpanchInfo.name}
               </h3>
 
               {/* Title */}
               <p className="text-gray-500 font-medium mb-4">
-                Sarpanch (Panchayat President)
+                {sarpanchInfo.title}
               </p>
 
               {/* Description */}
               <p className="text-gray-600 leading-relaxed max-w-lg mx-auto">
-                Serving Kalirawan village since 2020, Shri Rampal Singh has been 
-                instrumental in bringing digital initiatives and infrastructure 
-                development to our community. Under his leadership, the village 
-                has seen significant improvements in roads, water supply, and 
-                educational facilities.
+                {sarpanchInfo.description}
+              </p>
+
+              {/* Village meta info */}
+              <p className="text-gray-400 text-sm mt-4">
+                {villageInfo.name}, {villageInfo.district}, {villageInfo.state} - {villageInfo.pincode}
               </p>
             </div>
           </div>

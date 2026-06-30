@@ -28,7 +28,7 @@ export default function CTABannerSection() {
       <div className={`max-w-4xl mx-auto relative z-10 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
         <div className="bg-white/70 backdrop-blur-md border border-gray-200/80 shadow-xl rounded-2xl p-10 md:p-14 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Join the Kalirawan Digital Community
+            Join the Sarangpur Digital Community
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto mb-8">
             Stay connected, informed, and empowered with your village — all from your mobile phone.

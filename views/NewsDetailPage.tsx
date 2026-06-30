@@ -7,17 +7,17 @@ import {
   NewsDetailContent,
   RelatedNewsSection,
 } from "@/components/news";
-import { allNewsItems, getNewsBySlug } from "@/components/news/newsData";
+import { NewsItem } from "@/components/news/newsData";
 import { notFound } from "next/navigation";
 
 interface NewsDetailPageProps {
-  slug: string;
+  data: NewsItem[];
 }
 
-export default function NewsDetailPage({ slug }: NewsDetailPageProps) {
-  const news = getNewsBySlug(slug);
+export default function NewsDetailPage({ data }: NewsDetailPageProps) {
+  const mainData = data[0]
 
-  if (!news) {
+  if (!data) {
     notFound();
   }
 
@@ -25,14 +25,10 @@ export default function NewsDetailPage({ slug }: NewsDetailPageProps) {
     <main className="min-h-screen bg-white">
       <Header />
       <NewsDetailHero
-        title={news.title}
-        category={news.category}
-        date={news.date}
-        image={news.image}
-        readTime={news.readTime}
+        data={mainData}
       />
-      <NewsDetailContent content={news.content} />
-      <RelatedNewsSection news={allNewsItems} currentSlug={slug} />
+      <NewsDetailContent content={mainData} />
+      <RelatedNewsSection news={data} currentSlug={mainData.slug} />
       <Footer />
     </main>
   );

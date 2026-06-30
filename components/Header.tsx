@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { WheatIcon, NewspaperIcon, CalendarIcon, DirectoryIcon, PhoneIcon, UsersIcon } from "./common";
+import { useSearchParams } from "next/navigation";
 
 const HomeIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -37,6 +38,9 @@ export default function Header() {
   const [lastScrollY, setLastScrollY] = useState(0);
   const [isAtTop, setIsAtTop] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+ const searchParams = useSearchParams();
+  const lang = searchParams.get('lang');
 
   const navLinks = [
     { label: "Home", href: "/", icon: HomeIcon },
@@ -212,8 +216,8 @@ export default function Header() {
                 <WheatIcon className="w-5 h-5 text-white" />
               </div>
               <div>
-                <p className="text-white font-semibold">Smart Village</p>
-                <p className="text-white/50 text-xs">Kalirawan</p>
+                {/* <p className="text-white font-semibold">Smart Village</p> */}
+                <p className="text-white/50 text-xs">Sarangpur</p>
               </div>
             </div>
 

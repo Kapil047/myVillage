@@ -45,7 +45,7 @@ export default function EventDetailContent({ event }: EventDetailContentProps) {
                 <h2 className="text-lg font-bold text-black mb-4">About This Event</h2>
                 <p className="text-gray-600 leading-relaxed mb-4">{event.description}</p>
                 <p className="text-gray-600 leading-relaxed">
-                  Join us for this wonderful community event in Kalirawan village. This is a great opportunity 
+                  Join us for this wonderful community event in Sarangpur village. This is a great opportunity 
                   to connect with fellow villagers and participate in meaningful activities that strengthen 
                   our community bonds. All villagers are welcome to attend.
                 </p>
@@ -84,7 +84,7 @@ export default function EventDetailContent({ event }: EventDetailContentProps) {
                     </div>
                     <div>
                       <p className="font-medium text-black text-sm">{event.location}</p>
-                      <p className="text-gray-500 text-xs">Kalirawan Village, India</p>
+                      <p className="text-gray-500 text-xs">Sarangpur Village, India</p>
                     </div>
                   </div>
                 </div>

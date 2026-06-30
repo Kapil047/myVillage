@@ -9,15 +9,19 @@ interface EventsGridSectionProps {
   activeCategory: string;
   currentPage: number;
   itemsPerPage: number;
+  eventData: any
 }
 
-export default function EventsGridSection({ activeCategory, currentPage, itemsPerPage }: EventsGridSectionProps) {
+export default function EventsGridSection({ activeCategory, currentPage, itemsPerPage, eventData }: EventsGridSectionProps) {
+  const CMS_HOST_URL = process.env.API_HOST_URL;
   const filteredEvents = activeCategory === "all"
-    ? upcomingEvents
-    : upcomingEvents.filter(event => event.category === activeCategory);
-
+    ? eventData?.eventData?.eventsData
+    : eventData?.eventData?.eventsData?.filter(event => event?.category === activeCategory);
+  console.log(eventData)
+  console.log(filteredEvents)
   const startIndex = (currentPage - 1) * itemsPerPage;
-  const paginatedEvents = filteredEvents.slice(startIndex, startIndex + itemsPerPage);
+  const paginatedEvents = filteredEvents?.slice(startIndex, startIndex + itemsPerPage);
+  // console.log(paginatedEvents.length)
 
   return (
     <section className="py-20 px-6 bg-gradient-to-b from-gray-50 to-white">
@@ -49,10 +53,10 @@ export default function EventsGridSection({ activeCategory, currentPage, itemsPe
                     {/* Full Background Image */}
                     <div
                       className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                      style={{ backgroundImage: `url(${event.image})` }}
+                      style={{ backgroundImage: `url(${CMS_HOST_URL + event.image.url})` }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                    
+
                     {/* Countdown Badge - Top Right */}
                     <div className="absolute top-4 right-4">
                       <span className="px-3 py-1.5 text-xs font-bold rounded-full bg-white/20 backdrop-blur-md text-white border border-white/30">
@@ -66,11 +70,11 @@ export default function EventsGridSection({ activeCategory, currentPage, itemsPe
                       <span className="text-xs font-medium text-white/70 uppercase tracking-wider mb-1 block">
                         {event.category}
                       </span>
-                      
+
                       <h3 className="text-lg font-bold text-white mb-2 line-clamp-2 leading-snug">
                         {event.title}
                       </h3>
-                      
+
                       <div className="flex items-center gap-2 text-white/90">
                         <CalendarIcon className="w-4 h-4" />
                         <span className="text-sm font-medium">{formatEventDate(event.date)} • {event.time}</span>

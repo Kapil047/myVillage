@@ -6,16 +6,12 @@ export interface NewsItem {
   content: string[];
   category: string;
   date: string;
-  image: string;
+  image: {
+    url: string;
+    alt: string;
+  };
   readTime?: string;
 }
-
-const generateSlug = (title: string): string => {
-  return title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
-};
 
 export const allNewsItems: NewsItem[] = [
   {

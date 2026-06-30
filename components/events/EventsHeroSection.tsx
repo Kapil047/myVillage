@@ -37,7 +37,7 @@ export default function EventsHeroSection() {
 
         <FadeIn delay={200}>
           <p className="text-lg md:text-xl text-white/85 max-w-2xl mx-auto leading-relaxed drop-shadow-md">
-            Upcoming festivals, meetings, health camps, and community programs in Kalirawan.
+            Upcoming festivals, meetings, health camps, and community programs in Sarangpur.
           </p>
         </FadeIn>
 

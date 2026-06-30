@@ -24,7 +24,7 @@ export default function Footer() {
               <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
                 <WheatIcon className="w-5 h-5" />
               </div>
-              <span className="text-2xl font-bold">Kalirawan</span>
+              <span className="text-2xl font-bold">Sarangpur</span>
             </div>
             <p className="text-gray-400 max-w-sm leading-relaxed">
               Connecting our village community through technology. Stay informed, stay connected.
@@ -69,7 +69,7 @@ export default function Footer() {
         <div className="pt-8 border-t border-white/10">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-gray-500 text-sm">
-              © 2026 Kalirawan Digital Village
+              © 2026 Sarangpur Digital Village
             </p>
             <p className="text-gray-400 text-sm text-center md:text-right">
               Empowering the community through technology.
