@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { FadeIn } from "../common";
 import { ArrowRightIcon, CalendarIcon, MapPinIcon } from "../common/Icons";
-import { upcomingEvents } from "./eventsData";
+import { upcomingEvents } from "../../app/helper/eventsData";
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = [
@@ -147,9 +147,9 @@ export default function CalendarViewSection() {
                           {hasEvent && (
                             <div className={`flex gap-0.5 mt-1 ${isSelected ? "opacity-70" : ""}`}>
                               {Array.from({ length: Math.min(eventCount, 3) }).map((_, i) => (
-                                <div 
-                                  key={i} 
-                                  className={`w-1.5 h-1.5 rounded-full ${isSelected ? "bg-white" : "bg-black"}`} 
+                                <div
+                                  key={i}
+                                  className={`w-1.5 h-1.5 rounded-full ${isSelected ? "bg-white" : "bg-black"}`}
                                 />
                               ))}
                             </div>
@@ -185,7 +185,7 @@ export default function CalendarViewSection() {
                         className="bg-white/10 backdrop-blur rounded-2xl p-4 hover:bg-white/15 transition-colors cursor-pointer group"
                       >
                         <div className="flex items-start gap-3">
-                          <div 
+                          <div
                             className="w-12 h-12 rounded-xl bg-cover bg-center flex-shrink-0"
                             style={{ backgroundImage: `url(${event.image})` }}
                           />

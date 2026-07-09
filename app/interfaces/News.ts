@@ -3,9 +3,10 @@ export interface NewsItem {
   slug: string;
   title: string;
   description: string;
-  content: string[];
+  content: any;
   category: string;
   date: string;
   image: string;
   readTime?: string;
+  isFeatured?: boolean;
 }

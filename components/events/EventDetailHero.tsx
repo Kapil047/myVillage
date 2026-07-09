@@ -3,7 +3,7 @@
 import { FadeIn } from "../common";
 import { CalendarIcon, MapPinIcon, ArrowRightIcon } from "../common/Icons";
 import Link from "next/link";
-import { formatEventDate, getCountdownText } from "./eventsData";
+import { formatEventDate, getCountdownText } from "../../app/helper/eventsData";
 
 interface EventDetailHeroProps {
   title: string;
@@ -32,7 +32,7 @@ export default function EventDetailHero({ title, category, date, time, location,
       {/* Content */}
       <div className="relative z-10 max-w-4xl mx-auto px-6 pb-16 w-full">
         <FadeIn>
-          <Link 
+          <Link
             href="/events"
             className="inline-flex items-center gap-2 text-white/70 hover:text-white mb-6 transition-colors text-sm"
           >
@@ -46,11 +46,10 @@ export default function EventDetailHero({ title, category, date, time, location,
             <span className="px-4 py-1.5 bg-white text-black text-sm font-semibold rounded-full capitalize">
               {category}
             </span>
-            <span className={`px-4 py-1.5 text-sm font-semibold rounded-full ${
-              isPast 
-                ? "bg-gray-500/80 text-white" 
+            <span className={`px-4 py-1.5 text-sm font-semibold rounded-full ${isPast
+                ? "bg-gray-500/80 text-white"
                 : "bg-white/20 backdrop-blur-sm text-white border border-white/30"
-            }`}>
+              }`}>
               {countdown}
             </span>
           </div>

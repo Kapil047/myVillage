@@ -3,10 +3,7 @@
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337';
 const STRAPI_TOKEN = process.env.STRAPI_API_TOKEN;
 
-// =============================================================================
-// TYPES - Strapi Response Wrappers
-// =============================================================================
-
+ 
 interface StrapiResponse<T> {
   data: T;
   meta: {
@@ -42,11 +39,7 @@ interface StrapiMedia {
   } | null;
 }
 
-// =============================================================================
-// CONTENT TYPE INTERFACES
-// =============================================================================
-
-// Single Types
+ 
 export interface Homepage {
   heroTitle: string;
   heroSubtitle: string;

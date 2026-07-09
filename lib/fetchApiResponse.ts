@@ -14,7 +14,7 @@ export async function fetchApiResponse(
     data: Record<string, unknown> | null = null,
 ) {
     const SERVER_URL = `${CMS_HOST_URL}/api`;
-    console.log(`${SERVER_URL}/${url}`, 'URL')
+    // console.log(`${SERVER_URL}/${url}`, 'URL')
     // Always 
     // define headers object
     const headers: Record<string, string> = {};

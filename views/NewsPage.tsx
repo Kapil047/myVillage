@@ -15,7 +15,7 @@ import {
 const ITEMS_PER_PAGE = 6;
 
 function NewsPageContent({ data }: any) {
-  console.log(data)
+  // console.log(data)
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();

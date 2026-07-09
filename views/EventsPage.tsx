@@ -30,7 +30,7 @@ function EventsPageContent(eventdata: any) {
   const filteredEvents = activeCategory === "all"
     ? eventdata?.eventData?.eventsData
     : eventdata?.eventData?.eventsData?.filter((event: { category: string; }) => event.category === activeCategory);
-  console.log(eventdata?.eventData?.eventsData)
+  // console.log(eventdata?.eventData?.eventsData)
   const totalPages = Math.ceil(filteredEvents.length / ITEMS_PER_PAGE);
   const validPage = Math.min(Math.max(1, currentPage), totalPages || 1);
 

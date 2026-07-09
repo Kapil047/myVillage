@@ -2,7 +2,7 @@
 
 import { FadeIn } from "../common";
 import { CalendarIcon, MapPinIcon, ClockIcon, UsersIcon, ArrowRightIcon } from "../common/Icons";
-import { Event, formatEventDate, getCountdownText } from "./eventsData";
+import { Event, formatEventDate, getCountdownText } from "../../app/helper/eventsData";
 
 interface EventDetailContentProps {
   event: Event;
@@ -17,10 +17,10 @@ export default function EventDetailContent({ event }: EventDetailContentProps) {
       <div className="max-w-6xl mx-auto">
         {/* Main Grid */}
         <div className="grid lg:grid-cols-12 gap-8">
-          
+
           {/* Left Column - Main Content */}
           <div className="lg:col-span-8 space-y-6">
-            
+
             {/* Live Countdown Banner */}
             {!isPast && (
               <FadeIn>
@@ -45,8 +45,8 @@ export default function EventDetailContent({ event }: EventDetailContentProps) {
                 <h2 className="text-lg font-bold text-black mb-4">About This Event</h2>
                 <p className="text-gray-600 leading-relaxed mb-4">{event.description}</p>
                 <p className="text-gray-600 leading-relaxed">
-                  Join us for this wonderful community event in Sarangpur village. This is a great opportunity 
-                  to connect with fellow villagers and participate in meaningful activities that strengthen 
+                  Join us for this wonderful community event in Sarangpur village. This is a great opportunity
+                  to connect with fellow villagers and participate in meaningful activities that strengthen
                   our community bonds. All villagers are welcome to attend.
                 </p>
               </div>
@@ -59,7 +59,7 @@ export default function EventDetailContent({ event }: EventDetailContentProps) {
                 <div className="grid grid-cols-2 gap-3">
                   {[
                     "Community gathering",
-                    "Cultural programs", 
+                    "Cultural programs",
                     "Refreshments provided",
                     "Important announcements",
                     "Networking opportunity",
@@ -104,15 +104,14 @@ export default function EventDetailContent({ event }: EventDetailContentProps) {
 
           {/* Right Column - Sidebar */}
           <div className="lg:col-span-4 space-y-6">
-            
+
             {/* Event Info Card */}
             <FadeIn delay={100}>
               <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden sticky top-24">
                 {/* Header */}
                 <div className="bg-gray-50 p-4 border-b border-gray-100">
-                  <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${
-                    isPast ? "bg-gray-200 text-gray-600" : "bg-black text-white"
-                  }`}>
+                  <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${isPast ? "bg-gray-200 text-gray-600" : "bg-black text-white"
+                    }`}>
                     {isPast ? "Event Ended" : "Upcoming Event"}
                   </span>
                 </div>
@@ -187,7 +186,7 @@ export default function EventDetailContent({ event }: EventDetailContentProps) {
                 <p className="text-xs text-gray-500 mb-3">Share this event</p>
                 <div className="flex gap-2">
                   {["Copy Link", "WhatsApp"].map((item) => (
-                    <button 
+                    <button
                       key={item}
                       className="flex-1 py-2 px-3 bg-gray-100 rounded-lg text-sm font-medium text-black hover:bg-gray-200 transition-colors"
                     >

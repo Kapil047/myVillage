@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { FadeIn } from "../common";
 import { CalendarIcon } from "../common/Icons";
-import { pastEvents, formatEventDate } from "./eventsData";
+import { pastEvents, formatEventDate } from "../../app/helper/eventsData";
 
 export default function PastEventsSection() {
   return (
@@ -29,7 +29,7 @@ export default function PastEventsSection() {
                     style={{ backgroundImage: `url(${event.image})` }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                  
+
                   {/* Completed Badge - Top Right with glassmorphism */}
                   <div className="absolute top-4 right-4">
                     <span className="px-3 py-1.5 text-xs font-bold rounded-full bg-white/20 backdrop-blur-md text-white border border-white/30">
@@ -43,11 +43,11 @@ export default function PastEventsSection() {
                     <span className="text-xs font-medium text-white/70 uppercase tracking-wider mb-1 block">
                       {event.category}
                     </span>
-                    
+
                     <h3 className="text-sm font-bold text-white mb-2 line-clamp-2 leading-snug">
                       {event.title}
                     </h3>
-                    
+
                     <div className="flex items-center gap-2 text-white/90">
                       <CalendarIcon className="w-3.5 h-3.5" />
                       <span className="text-xs font-medium">{formatEventDate(event.date)}</span>

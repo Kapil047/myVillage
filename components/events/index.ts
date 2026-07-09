@@ -6,4 +6,4 @@ export { default as PastEventsSection } from "./PastEventsSection";
 export { default as EventDetailHero } from "./EventDetailHero";
 export { default as EventDetailContent } from "./EventDetailContent";
 export { default as RelatedEventsSection } from "./RelatedEventsSection";
-export * from "./eventsData";
+export * from "../../app/helper/eventsData";

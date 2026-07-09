@@ -3,7 +3,7 @@
 import { FadeIn } from "../common";
 import { CalendarIcon } from "../common/Icons";
 import Link from "next/link";
-import { Event, formatEventDate, getCountdownText } from "./eventsData";
+import { Event, formatEventDate, getCountdownText } from "../../app/helper/eventsData";
 
 interface RelatedEventsSectionProps {
   events: Event[];
@@ -38,7 +38,7 @@ export default function RelatedEventsSection({ events, currentSlug }: RelatedEve
                     style={{ backgroundImage: `url(${event.image})` }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                  
+
                   {/* Countdown Badge */}
                   <div className="absolute top-4 right-4">
                     <span className="px-3 py-1.5 text-xs font-bold rounded-full bg-white/20 backdrop-blur-md text-white border border-white/30">
@@ -51,11 +51,11 @@ export default function RelatedEventsSection({ events, currentSlug }: RelatedEve
                     <span className="text-xs font-medium text-white/70 uppercase tracking-wider mb-1 block">
                       {event.category}
                     </span>
-                    
+
                     <h3 className="text-base font-bold text-white mb-2 line-clamp-2 leading-snug">
                       {event.title}
                     </h3>
-                    
+
                     <div className="flex items-center gap-2 text-white/90">
                       <CalendarIcon className="w-4 h-4" />
                       <span className="text-sm font-medium">{formatEventDate(event.date)}</span>

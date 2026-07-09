@@ -15,11 +15,11 @@ interface NewsDetailPageProps {
 }
 
 export default function NewsDetailPage({ data }: NewsDetailPageProps) {
-  const mainData = data[0]
-
-  if (!data) {
+  if (!data || data.length === 0) {
     notFound();
   }
+
+  const mainData = data[0];
 
   return (
     <main className="min-h-screen bg-white">

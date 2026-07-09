@@ -28,7 +28,7 @@ export const directoryEntries: DirectoryEntry[] = [
   {
     id: "2",
     name: "Dr. Sunita Devi",
-    nickname: "Didi Doctor",
+    nickname: "Sunita Doctor",
     category: "doctor",
     phone: "98765 43211",
     description: "Ayurvedic Doctor",
@@ -90,7 +90,7 @@ export const directoryEntries: DirectoryEntry[] = [
   },
   {
     id: "9",
-    name: "Ramesh Kumar",
+    name: "Ram Singh",
     nickname: "Sarpanch Ji",
     category: "villager",
     phone: "98765 11111",

@@ -15,7 +15,7 @@ export default function NewsDetailHero({ data }: NewsDetailHeroProps) {
       <div className="absolute inset-0 z-0">
         <div
           className="h-full w-full bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url(${process.env.API_HOST_URL + data.image.url})` }}
+          style={{ backgroundImage: `url(${process.env.API_HOST_URL + (data.image?.url || data.image)})` }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/30" />
       </div>

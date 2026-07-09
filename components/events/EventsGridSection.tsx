@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { FadeIn } from "../common";
 import { CalendarIcon } from "../common/Icons";
-import { upcomingEvents, formatEventDate, getCountdownText } from "./eventsData";
+import { upcomingEvents, formatEventDate, getCountdownText } from "../../app/helper/eventsData";
 import { Key, ReactElement, JSXElementConstructor, ReactNode, ReactPortal } from "react";
 
 interface EventsGridSectionProps {
@@ -18,8 +18,8 @@ export default function EventsGridSection({ activeCategory, currentPage, itemsPe
   const filteredEvents = activeCategory === "all"
     ? eventData?.eventData?.eventsData
     : eventData?.eventData?.eventsData?.filter((event: { category: string; }) => event?.category === activeCategory);
-  console.log(eventData)
-  console.log(filteredEvents)
+  // console.log(eventData)
+  // console.log(filteredEvents)
   const startIndex = (currentPage - 1) * itemsPerPage;
   const paginatedEvents = filteredEvents?.slice(startIndex, startIndex + itemsPerPage);
   // console.log(paginatedEvents.length)

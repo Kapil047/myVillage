@@ -9,6 +9,6 @@ const eventsData = async () => {
 
 export default async function Events() {
   const data = await eventsData()
-  console.log(data)
+  // console.log(data)
   return <EventsPage eventsData={data} />;
 }
