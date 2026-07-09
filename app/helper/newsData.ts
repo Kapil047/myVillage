@@ -1,17 +1,5 @@
-export interface NewsItem {
-  id: number;
-  slug: string;
-  title: string;
-  description: string;
-  content: string[];
-  category: string;
-  date: string;
-  image: {
-    url: string;
-    alt: string;
-  };
-  readTime?: string;
-}
+import { NewsItem } from "@/app/interfaces/News";
+
 
 export const allNewsItems: NewsItem[] = [
   {

@@ -6,9 +6,9 @@ import {
   NewsDetailHero,
   NewsDetailContent,
   RelatedNewsSection,
-} from "@/components/news";
-import { NewsItem } from "@/components/news/newsData";
+} from "@/components/news"; 
 import { notFound } from "next/navigation";
+import { NewsItem } from "@/app/interfaces/News";
 
 interface NewsDetailPageProps {
   data: NewsItem[];

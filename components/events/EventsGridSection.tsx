@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FadeIn } from "../common";
 import { CalendarIcon } from "../common/Icons";
 import { upcomingEvents, formatEventDate, getCountdownText } from "./eventsData";
+import { Key, ReactElement, JSXElementConstructor, ReactNode, ReactPortal } from "react";
 
 interface EventsGridSectionProps {
   activeCategory: string;
@@ -13,10 +14,10 @@ interface EventsGridSectionProps {
 }
 
 export default function EventsGridSection({ activeCategory, currentPage, itemsPerPage, eventData }: EventsGridSectionProps) {
-  const CMS_HOST_URL = process.env.API_HOST_URL;
+  const CMS_HOST_URL = process.env.API_HOST_URL ?? "";
   const filteredEvents = activeCategory === "all"
     ? eventData?.eventData?.eventsData
-    : eventData?.eventData?.eventsData?.filter(event => event?.category === activeCategory);
+    : eventData?.eventData?.eventsData?.filter((event: { category: string; }) => event?.category === activeCategory);
   console.log(eventData)
   console.log(filteredEvents)
   const startIndex = (currentPage - 1) * itemsPerPage;
@@ -35,7 +36,7 @@ export default function EventsGridSection({ activeCategory, currentPage, itemsPe
           </div>
         </FadeIn>
 
-        {paginatedEvents.length === 0 ? (
+        {(!paginatedEvents || paginatedEvents.length === 0) ? (
           <FadeIn>
             <div className="text-center py-16">
               <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -46,14 +47,14 @@ export default function EventsGridSection({ activeCategory, currentPage, itemsPe
           </FadeIn>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {paginatedEvents.map((event, index) => (
+            {paginatedEvents?.map((event: { id: Key | null | undefined; slug: any; image?: { url?: string | number }; date: string; category: string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null | undefined; title: string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null | undefined; time: string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null | undefined; }, index: number) => (
               <FadeIn key={event.id} delay={index * 100}>
                 <Link href={`/events/${event.slug}`}>
                   <div className="relative h-80 rounded-3xl overflow-hidden group cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
                     {/* Full Background Image */}
                     <div
                       className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                      style={{ backgroundImage: `url(${CMS_HOST_URL + event.image.url})` }}
+                      style={{ backgroundImage: `url(${CMS_HOST_URL + (event.image?.url ?? "")})` }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 

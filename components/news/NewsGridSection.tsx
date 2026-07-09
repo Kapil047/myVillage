@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { FadeIn } from "../common";
 import { CalendarIcon, NewspaperIcon } from "../common/Icons";
-import { NewsItem } from "./newsData";
+import { NewsItem } from "@/app/interfaces/News"; 
 
 interface NewsGridSectionProps {
   activeCategory: string;
@@ -51,7 +51,7 @@ export default function NewsGridSection({ activeCategory, currentPage, itemsPerP
                     {/* Full Background Image */}
                     <div
                       className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                      style={{ backgroundImage: `url(${process.env.API_HOST_URL + news.image.url})` }}
+                      style={{ backgroundImage: `url(${process.env.API_HOST_URL + news.image})` }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 

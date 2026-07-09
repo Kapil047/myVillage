@@ -2,8 +2,8 @@
 
 import { FadeIn } from "../common";
 import { CalendarIcon } from "../common/Icons";
-import Link from "next/link";
-import { NewsItem } from "./newsData";
+import Link from "next/link"; 
+
 
 interface RelatedNewsSectionProps {
   news: any;

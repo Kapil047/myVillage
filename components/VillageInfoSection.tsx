@@ -6,7 +6,7 @@ const stats = [
   { label: "Population", value: "2,500+" },
   { label: "Area", value: "1,200 acres" },
   { label: "Main Crops", value: "Wheat, Mustard, Rice" },
-  { label: "Panchayat Head", value: "Shri Ramesh Kumar" },
+  { label: "Panchayat Head", value: "Shri Ram Singh " },
 ];
 
 export default function VillageInfoSection() {
@@ -48,7 +48,7 @@ export default function VillageInfoSection() {
                 </div>
                 <div>
                   <p className="text-sm text-gray-500">Panchayat Head</p>
-                  <p className="font-semibold text-gray-900">Shri Ramesh Kumar</p>
+                  <p className="font-semibold text-gray-900">Shri Ram Singh </p>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">

@@ -1,4 +1,4 @@
-const facts = [
+export const facts = [
   {
     value: 2500,
     suffix: "+",

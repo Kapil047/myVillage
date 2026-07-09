@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect   } from "react";
 import { WheatIcon, NewspaperIcon, CalendarIcon, DirectoryIcon, PhoneIcon, UsersIcon } from "./common";
-import { useSearchParams } from "next/navigation";
+// import { useSearchParams } from "next/navigation"; 
 
 const HomeIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -39,8 +39,8 @@ export default function Header() {
   const [isAtTop, setIsAtTop] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
- const searchParams = useSearchParams();
-  const lang = searchParams.get('lang');
+//  const searchParams = useSearchParams();
+//   const lang = searchParams.get('lang');
 
   const navLinks = [
     { label: "Home", href: "/", icon: HomeIcon },
@@ -82,6 +82,9 @@ export default function Header() {
 
   return (
     <>
+     {/* <Suspense fallback={null}>
+        <LangParam onLang={setLang} />
+      </Suspense> */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isVisible ? "translate-y-0" : "-translate-y-full"

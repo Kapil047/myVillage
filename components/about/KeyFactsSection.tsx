@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { FadeIn } from "../common";
-
+import { facts } from "@/app/helper/Facts";
 
 
 function useCountUp(end: number, duration: number = 1500, start: boolean = false) {
@@ -117,7 +117,7 @@ export default function KeyFactsSection() {
               Key numbers that define our thriving community
             </p>
           </div>
-        </FadeIn>
+        </FadeIn> 
 
         {/* Facts Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
