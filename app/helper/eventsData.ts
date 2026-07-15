@@ -94,7 +94,7 @@ export const upcomingEvents: Event[] = [
       "Annual sports competition for village youth including cricket, kabaddi, and athletics.",
     image:
       "https://images.unsplash.com/photo-1461896836934-28f9c9fba8f5?w=800&q=80",
-    category: "community",
+    category: "community", 
     rsvpCount: 134,
   },
   {

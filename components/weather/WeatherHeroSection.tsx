@@ -1,9 +1,43 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { FadeIn } from "../common";
-import { SunIcon } from "./weatherIcons";
+import { SunIcon, CloudRainIcon, CloudIcon, CloudSunIcon } from "./weatherIcons";
+import { getCurrentWeather, VILLAGE_COORDS, CurrentWeather } from "@/app/helper/weather";
+
+// Get weather icon based on description
+const getWeatherIcon = (desc: string) => {
+  if (!desc) return SunIcon;
+  const lower = desc.toLowerCase();
+  if (lower.includes('rain') || lower.includes('drizzle')) return CloudRainIcon;
+  if (lower.includes('cloud') && lower.includes('clear')) return CloudSunIcon;
+  if (lower.includes('cloud')) return CloudIcon;
+  return SunIcon;
+};
 
 export default function WeatherHeroSection() {
+  const [weather, setWeather] = useState<CurrentWeather | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchWeather = async () => {
+      try {
+        const data = await getCurrentWeather(VILLAGE_COORDS.lat, VILLAGE_COORDS.lon);
+        if (data) {
+          setWeather(data);
+        }
+      } catch (err) {
+        console.error('Error fetching weather:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchWeather();
+  }, []);
+
+  const WeatherIconComponent = weather ? getWeatherIcon(weather.description) : SunIcon;
+
   return (
     <section className="relative h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
@@ -43,27 +77,40 @@ export default function WeatherHeroSection() {
 
         <FadeIn delay={300}>
           <div className="mt-10 flex flex-wrap gap-4 justify-center">
-            <div className="flex items-center gap-3 px-5 py-3 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/10">
+            {/* Temperature Card - Live */}
+            <div className="flex items-center gap-3 px-5 py-3 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/10 min-w-[140px]">
               <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
-                <span className="text-white font-bold">24°</span>
+                {loading ? (
+                  <div className="w-6 h-6 animate-pulse bg-white/20 rounded" />
+                ) : (
+                  <WeatherIconComponent className="w-6 h-6 text-white" />
+                )}
               </div>
               <div className="text-left">
                 <p className="text-white/60 text-xs">Current</p>
-                <p className="text-white font-semibold">Temperature</p>
+                <p className="text-white font-semibold text-lg">
+                  {loading ? '--' : `${weather?.temp || '--'}°C`}
+                </p>
               </div>
             </div>
-            <div className="flex items-center gap-3 px-5 py-3 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/10">
+
+            {/* Weather Condition Card */}
+            <div className="flex items-center gap-3 px-5 py-3 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/10 min-w-[140px]">
               <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
-                <span className="text-white font-bold">3</span>
+                <span className="text-white text-lg">🌤️</span>
               </div>
               <div className="text-left">
-                <p className="text-white/60 text-xs">Today's</p>
-                <p className="text-white font-semibold">Crops Listed</p>
+                <p className="text-white/60 text-xs">Condition</p>
+                <p className="text-white font-semibold text-sm capitalize truncate max-w-[80px]">
+                  {loading ? '--' : weather?.description || 'Clear'}
+                </p>
               </div>
             </div>
-            <div className="flex items-center gap-3 px-5 py-3 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/10">
+
+            {/* Forecast Days Card */}
+            <div className="flex items-center gap-3 px-5 py-3 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/10 min-w-[140px]">
               <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
-                <span className="text-white font-bold">5</span>
+                <span className="text-white font-bold">7</span>
               </div>
               <div className="text-left">
                 <p className="text-white/60 text-xs">Day</p>
@@ -71,6 +118,24 @@ export default function WeatherHeroSection() {
               </div>
             </div>
           </div>
+
+          {/* Live Weather Status */}
+          {!loading && weather && (
+            <div className="mt-6">
+              <p className="text-white/50 text-sm">
+                {weather.humidity > 0 && `💧 ${weather.humidity}% humidity`}
+                {weather.windSpeed > 0 && ` • 💨 ${weather.windSpeed} km/h wind`}
+                {weather.rainChance !== undefined && weather.rainChance > 0 && ` • ☔ ${weather.rainChance}% rain chance`}
+              </p>
+            </div>
+          )}
+
+          {/* Loading Skeleton */}
+          {loading && (
+            <div className="mt-6">
+              <p className="text-white/40 text-sm animate-pulse">Loading weather data...</p>
+            </div>
+          )}
         </FadeIn>
       </div>
     </section>

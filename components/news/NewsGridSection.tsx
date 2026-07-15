@@ -21,6 +21,33 @@ export default function NewsGridSection({ activeCategory, currentPage, itemsPerP
   const startIndex = (currentPage - 1) * itemsPerPage;
   const paginatedNews = filteredNews.slice(startIndex, startIndex + itemsPerPage);
 
+  // ✅ Safe image URL helper - No API_HOST_URL, direct use
+  const getImageUrl = (news: any) => {
+    if (!news) return '';
+    
+    // Agar image string hai
+    if (typeof news.image === 'string') {
+      // Agar image mein http hai toh wahi return karo, nahi toh direct
+      if (news.image.startsWith('http://') || news.image.startsWith('https://')) {
+        return news.image;
+      }
+      return news.image;
+    }
+    
+    // Agar image object hai
+    if (news.image?.url) {
+      return news.image.url;
+    }
+    
+    // Agar image data ke andar hai (Strapi format)
+    if (news.image?.data?.attributes?.url) {
+      return news.image.data.attributes.url;
+    }
+    
+    // Fallback image - local folder mein rakho
+    return '/images/fallback-news.jpg';
+  };
+
   return (
     <section className="py-20 px-6 bg-gradient-to-b from-gray-50 to-white">
       <div className="max-w-6xl mx-auto">
@@ -44,44 +71,49 @@ export default function NewsGridSection({ activeCategory, currentPage, itemsPerP
           </FadeIn>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {paginatedNews.map((news, index) => (
-              <FadeIn key={news.id} delay={index * 100}>
-                <Link href={`/news/${news.slug}`}>
-                  <div className="relative h-80 rounded-3xl overflow-hidden group cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
-                    {/* Full Background Image */}
-                    <div
-                      className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                      style={{ backgroundImage: `url(${process.env.API_HOST_URL + news.image})` }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+            {paginatedNews.map((news, index) => {
+              const imageUrl = getImageUrl(news);
+              return (
+                <FadeIn key={news.id} delay={index * 100}>
+                  <Link href={`/news/${news.slug}`}>
+                    <div className="relative h-80 rounded-3xl overflow-hidden group cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
+                      {/* Full Background Image */}
+                      <div
+                        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                        style={{ 
+                          backgroundImage: `url(${imageUrl})`
+                        }}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
-                    {/* Date Badge - Top Right with glassmorphism */}
-                    <div className="absolute top-4 right-4">
-                      <span className="px-3 py-1.5 text-xs font-bold rounded-full bg-white/20 backdrop-blur-md text-white border border-white/30">
-                        {news.date}
-                      </span>
-                    </div>
+                      {/* Date Badge - Top Right with glassmorphism */}
+                      <div className="absolute top-4 right-4">
+                        <span className="px-3 py-1.5 text-xs font-bold rounded-full bg-white/20 backdrop-blur-md text-white border border-white/30">
+                          {news.date}
+                        </span>
+                      </div>
 
-                    {/* Bottom Content */}
-                    <div className="absolute bottom-0 left-0 right-0 p-5">
-                      {/* Category as subtle text */}
-                      <span className="text-xs font-medium text-white/70 uppercase tracking-wider mb-1 block">
-                        {news.category}
-                      </span>
+                      {/* Bottom Content */}
+                      <div className="absolute bottom-0 left-0 right-0 p-5">
+                        {/* Category as subtle text */}
+                        <span className="text-xs font-medium text-white/70 uppercase tracking-wider mb-1 block">
+                          {news.category}
+                        </span>
 
-                      <h3 className="text-lg font-bold text-white mb-2 line-clamp-2 leading-snug">
-                        {news.title}
-                      </h3>
+                        <h3 className="text-lg font-bold text-white mb-2 line-clamp-2 leading-snug">
+                          {news.title}
+                        </h3>
 
-                      <div className="flex items-center gap-2 text-white/90">
-                        <CalendarIcon className="w-4 h-4" />
-                        <span className="text-sm font-medium">Read More</span>
+                        <div className="flex items-center gap-2 text-white/90">
+                          <CalendarIcon className="w-4 h-4" />
+                          <span className="text-sm font-medium">Read More</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </Link>
-              </FadeIn>
-            ))}
+                  </Link>
+                </FadeIn>
+              );
+            })}
           </div>
         )}
       </div>

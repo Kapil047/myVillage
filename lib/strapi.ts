@@ -484,7 +484,7 @@ export async function getCropRatesByMandi(mandi: string) {
   return formatStrapiData(response);
 }
 
-export async function getWeatherForecast(days = 5) {
+export async function getWeatherForecast(days = 5, lon?: number) {
   const response = await fetchAPI<StrapiResponse<StrapiData<WeatherForecast>[]>>(
     `/weather-forecasts?sort=date:asc&pagination[limit]=${days}`
   );
