@@ -31,12 +31,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-        <head>
-        {/* ✅ YEH BETTER TARIKA HAI */}
+        <head> 
         <Script 
           async 
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4424916753035101"
-          strategy="afterInteractive"  // ✅ Page load ke baad load hoga
+          strategy="afterInteractive"   
           crossOrigin="anonymous"
         />
        <meta name="google-adsense-account" content="ca-pub-4424916753035101" />

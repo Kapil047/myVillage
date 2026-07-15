@@ -121,7 +121,8 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <button 
+            <a
+              href="/admin"
               className={`hidden md:block px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 hover:scale-105 active:scale-95 ${
                 isAtTop 
                   ? "bg-white text-gray-900 hover:bg-white/90 shadow-lg" 
@@ -129,7 +130,7 @@ export default function Header() {
               }`}
             >
               Sign In
-            </button>
+            </a>
 
             {/* Mobile Menu Button - Square with bold lines */}
             <button
